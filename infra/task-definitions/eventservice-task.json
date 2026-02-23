@@ -1,0 +1,50 @@
+{
+  "family": "eventservice",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/eventserviceTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "eventservice",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/eventservice:latest",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": 8080, "protocol": "tcp" }
+      ],
+      "environment": [
+        { "name": "ASPNETCORE_URLS", "value": "http://0.0.0.0:8080" },
+
+        { "name": "Aws__Region", "value": "us-east-1" },
+        { "name": "Aws__SnsTopicArn", "value": "arn:aws:sns:us-east-1:123456789012:event-mvp-event-created-topic" },
+
+        { "name": "Redis__Enabled", "value": "true" },
+        { "name": "Redis__ConnectionString", "value": "<REDIS_ENDPOINT>:6379" },
+        { "name": "Redis__DefaultTtlSeconds", "value": "30" }
+      ],
+      "secrets": [
+        {
+          "name": "ConnectionStrings__Postgres",
+          "valueFrom": "arn:aws:ssm:us-east-1:123456789012:parameter/event-mvp/events/connectionString"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/eventservice",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "wget -qO- http://localhost:8080/swagger/index.html > /dev/null || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 30
+      }
+    }
+  ]
+}

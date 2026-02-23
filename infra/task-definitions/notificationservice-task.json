@@ -1,0 +1,34 @@
+{
+  "family": "notificationservice",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/notificationserviceTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "notificationservice",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/notificationservice:latest",
+      "essential": true,
+      "environment": [
+        { "name": "Aws__Region", "value": "us-east-1" },
+        { "name": "Aws__SqsQueueUrl", "value": "https://sqs.us-east-1.amazonaws.com/123456789012/event-mvp-event-created-queue" }
+      ],
+      "secrets": [
+        {
+          "name": "ConnectionStrings__Postgres",
+          "valueFrom": "arn:aws:ssm:us-east-1:123456789012:parameter/event-mvp/notif/connectionString"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/notificationservice",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

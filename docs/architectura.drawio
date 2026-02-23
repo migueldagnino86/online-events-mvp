@@ -1,0 +1,127 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0" version="29.3.4">
+  <diagram name="Architecture" id="U8wUps3kYkXU4sPX3bpq">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#ffffff;" value="PUBLIC ZONE (Internet)" vertex="1">
+          <mxGeometry height="240" width="1540" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#ffffff;" value="EDGE / ENTRY" vertex="1">
+          <mxGeometry height="300" width="1550" x="20" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#ffffff;" value="PRIVATE ZONE (VPC / Cluster)" vertex="1">
+          <mxGeometry height="640" width="1540" x="25" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Web / React UI&#xa;Registrar Evento (MVP)" vertex="1">
+          <mxGeometry height="90" width="220" x="60" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Mobile App (futuro)&#xa;Compra / Tickets / Check-in" vertex="1">
+          <mxGeometry height="90" width="250" x="300" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Staff Door App&#xa;Validación QR / Offline" vertex="1">
+          <mxGeometry height="90" width="240" x="560" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="API Gateway / Ingress&#xa;Rate limit + WAF + TLS" vertex="1">
+          <mxGeometry height="90" width="260" x="70" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Identity Provider (OIDC/OAuth2)&#xa;Cognito / Keycloak" vertex="1">
+          <mxGeometry height="90" width="280" x="490" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-9" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="JWT (Access Token)&#xa;Roles: Admin / Promotor / Cliente / Staff" vertex="1">
+          <mxGeometry height="110" width="340" x="900" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" value="Message Broker&#xa;RabbitMQ / SQS + SNS" vertex="1">
+          <mxGeometry height="110" width="280" x="60" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#ffffff;" value="Microservices (DDD + Clean Architecture)" vertex="1">
+          <mxGeometry height="340" width="860" x="360" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="EventService (.NET)&#xa;POST /events, GET /events&#xa;Publishes: EventCreated" vertex="1">
+          <mxGeometry height="110" width="260" x="390" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="NotificationService (.NET)&#xa;Consumes: EventCreated&#xa;Idempotencia por messageId" vertex="1">
+          <mxGeometry height="110" width="280" x="670" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="SearchService (futuro)&#xa;Indexación + búsqueda rápida" vertex="1">
+          <mxGeometry height="110" width="220" x="970" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Ticketing/Reservation (futuro)&#xa;Evitar sobreventa + alta concurrencia" vertex="1">
+          <mxGeometry height="110" width="260" x="390" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="PaymentService (futuro)&#xa;PSP + reembolsos + compensaciones" vertex="1">
+          <mxGeometry height="110" width="280" x="670" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="CheckInService (futuro)&#xa;Validación QR online/offline" vertex="1">
+          <mxGeometry height="110" width="220" x="970" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-18" parent="1" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Event DB&#xa;PostgreSQL / SQL Server" vertex="1">
+          <mxGeometry height="90" width="280" x="1240" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Redis / ElastiCache&#xa;Cache GET /events" vertex="1">
+          <mxGeometry height="80" width="280" x="1240" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-20" parent="1" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Notification DB&#xa;(opcional) PostgreSQL" vertex="1">
+          <mxGeometry height="90" width="280" x="1240" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#ffffff;" value="External Systems" vertex="1">
+          <mxGeometry height="160" width="1160" x="360" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="PSP (Pagos)&#xa;Stripe / Culqi / Adyen" vertex="1">
+          <mxGeometry height="90" width="260" x="390" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Email/SMS/WhatsApp Provider&#xa;SendGrid / Twilio" vertex="1">
+          <mxGeometry height="90" width="300" x="670" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="BI/CRM / Data Lake (futuro)" vertex="1">
+          <mxGeometry height="90" width="240" x="990" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#666666;" value="Observabilidad / Auditoría&#xa;Logs + Traces + Metrics" vertex="1">
+          <mxGeometry height="90" width="250" x="1240" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-26" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-4" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-7" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-27" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-5" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-7" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-28" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-6" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-7" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-29" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-7" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-8" value="OIDC Auth Code / Token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-30" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-7" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-12" value="HTTP (JWT)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-31" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-12" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-18" value="SQL (Tx)&#xa;Event + Zones">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-32" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-12" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-19" value="Cache-aside&#xa;GET /events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-33" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-12" style="endArrow=block;dashed=1;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-10" value="Publish (async)&#xa;EventCreated">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-34" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-10" style="endArrow=block;dashed=1;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-13" value="Consume (async)&#xa;idempotent by messageId">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-35" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-13" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-23" value="Send (sync)&#xa;email/SMS/whatsapp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-36" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-13" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-20" value="Store (optional)&#xa;outbox/log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-37" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-10" style="endArrow=block;dashed=1;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-14" value="Publish (async)&#xa;to index">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-38" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-16" style="endArrow=block;html=1;strokeWidth=2;" target="2-g1NhKTB4UgQYRuoLXq-22" value="sync API">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-g1NhKTB4UgQYRuoLXq-39" edge="1" parent="1" source="2-g1NhKTB4UgQYRuoLXq-12" style="endArrow=block;dashed=1;html=1;strokeWidth=2;strokeColor=#666666;" target="2-g1NhKTB4UgQYRuoLXq-25" value="logs/traces/metrics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
