@@ -1,0 +1,111 @@
+version: "3.9"
+
+services:
+  postgres-events:
+    image: postgres:16-alpine
+    container_name: postgres-events
+    environment:
+      POSTGRES_USER: events_user
+      POSTGRES_PASSWORD: events_pass
+      POSTGRES_DB: events_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_events_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U events_user -d events_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  postgres-notif:
+    image: postgres:16-alpine
+    container_name: postgres-notif
+    environment:
+      POSTGRES_USER: notif_user
+      POSTGRES_PASSWORD: notif_pass
+      POSTGRES_DB: notifications_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg_notif_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notif_user -d notifications_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Optional UI
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: redisinsight
+    ports:
+      - "5540:5540"
+    depends_on:
+      - redis
+
+  eventservice:
+    container_name: eventservice
+    build:
+      context: .
+      dockerfile: src/EventService/EventService.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+
+      # DB (events_db)
+      ConnectionStrings__Postgres: Host=postgres-events;Port=5432;Database=events_db;Username=events_user;Password=events_pass
+
+      # Redis
+      Redis__Enabled: "true"
+      Redis__ConnectionString: redis:6379
+      Redis__DefaultTtlSeconds: "30"
+
+      # AWS (LOCAL) - para pruebas sin AWS real, puedes dejar vacío y se usará TaskRole fallback (pero local no existe)
+      # Recomendado: si vas a probar publish real, define AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY como env vars del host
+      Aws__Region: us-east-1
+      Aws__SnsTopicArn: arn:aws:sns:us-east-1:123456789012:event-mvp-event-created-topic
+    depends_on:
+      postgres-events:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  notificationservice:
+    container_name: notificationservice
+    build:
+      context: .
+      dockerfile: src/NotificationService/NotificationService.Worker/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+      # DB (notifications_db)
+      ConnectionStrings__Postgres: Host=postgres-notif;Port=5432;Database=notifications_db;Username=notif_user;Password=notif_pass
+
+      # AWS (LOCAL) - Si vas a consumir de SQS real, necesitas credenciales del host o ponerlas aquí
+      Aws__Region: us-east-1
+      Aws__SqsQueueUrl: https://sqs.us-east-1.amazonaws.com/123456789012/event-mvp-event-created-queue
+    depends_on:
+      postgres-notif:
+        condition: service_healthy
+
+volumes:
+  pg_events_data:
+  pg_notif_data:
+  redis_data:
